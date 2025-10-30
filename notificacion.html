@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo Notificaciones - Sistema Tributario</title>
+    <style>
+        /* Estilos generales - Misma paleta de colores */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: #2E7D32;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            background-color: #1B5E20;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-title {
+            color: #2E7D32;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        /* Formulario */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2E7D32;
+            box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #2E7D32;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1B5E20;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #545b62;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        /* Tabla de Notificaciones */
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #2E7D32;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .medio-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .medio-email {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .medio-sms {
+            background-color: #e8f5e8;
+            color: #2E7D32;
+        }
+        
+        .medio-push {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .medio-sistema {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .estado-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .estado-enviada {
+            background-color: #e8f5e8;
+            color: #2E7D32;
+        }
+        
+        .estado-pendiente {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .estado-fallida {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .estado-programada {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .fecha-envio {
+            font-family: monospace;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .btn-edit {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .btn-send {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        /* Información adicional */
+        .info-box {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #2E7D32;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Panel de acciones rápidas */
+        .quick-actions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .quick-action-btn {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .quick-action-btn:hover {
+            border-color: #2E7D32;
+            background: #e8f5e8;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                justify-content: center;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">🔔 Sistema Tributario</div>
+            <div class="nav-menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="notificacion.html" style="background-color: #1B5E20;">Notificaciones</a>
+                <a href="vencimientos.html">Vencimientos</a>
+                <a href="reportes.html">Reportes</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="page-title">Gestión de Notificaciones</h1>
+        
+        <!-- Información del módulo -->
+        <div class="info-box">
+            <strong>📋 Información del Módulo:</strong><br>
+            Este módulo gestiona las notificaciones y alertas relacionadas con los vencimientos tributarios.
+        </div>
+        
+        <!-- Acciones Rápidas -->
+        <div class="quick-actions">
+            <h3 style="color: #2E7D32; margin-bottom: 15px;">Acciones Rápidas</h3>
+            <div class="quick-actions-grid">
+                <div class="quick-action-btn" onclick="enviarNotificacionesPendientes()">
+                    📧 Enviar Notificaciones Pendientes
+                </div>
+                <div class="quick-action-btn" onclick="programarRecordatorios()">
+                    ⏰ Programar Recordatorios
+                </div>
+                <div class="quick-action-btn" onclick="revisarFallidas()">
+                    🔄 Revisar Notificaciones Fallidas
+                </div>
+            </div>
+        </div>
+        
+        <!-- Estadísticas -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="totalNotificaciones">0</div>
+                <div class="stat-label">Total Notificaciones</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="notificacionesHoy">0</div>
+                <div class="stat-label">Enviadas Hoy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendientesEnvio">0</div>
+                <div class="stat-label">Pendientes de Envío</div>
+            </div>
+        </div>
+        
+        <!-- Formulario de Notificación -->
+        <div class="form-container">
+            <h2 style="color: #2E7D32; margin-bottom: 20px;" id="formTitle">Registrar Nueva Notificación</h2>
+            <form id="notificacionForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="notificacion_id">ID Notificación *</label>
+                        <input type="text" id="notificacion_id" name="notificacion_id" required 
+                               placeholder="Ej: NOT001" pattern="[A-Za-z0-9]+" title="Solo letras y números">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="vencimiento_id">Vencimiento Asociado *</label>
+                        <select id="vencimiento_id" name="vencimiento_id" required>
+                            <option value="">Seleccione un vencimiento...</option>
+                            <option value="VENC001">VENC001 - Declaración IVA Enero 2024</option>
+                            <option value="VENC002">VENC002 - Retención en la Fuente Febrero</option>
+                            <option value="VENC003">VENC003 - Impuesto de Industria y Comercio</option>
+                            <option value="VENC004">VENC004 - Declaración Renta 2023</option>
+                            <option value="VENC005">VENC005 - ICA Trimestre 1</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha_envio">Fecha de Envío *</label>
+                        <input type="datetime-local" id="fecha_envio" name="fecha_envio" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medio">Medio de Notificación *</label>
+                        <select id="medio" name="medio" required>
+                            <option value="">Seleccione...</option>
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="push">Notificación Push</option>
+                            <option value="sistema">Sistema Interno</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="estado">Estado *</label>
+                        <select id="estado" name="estado" required>
+                            <option value="programada">Programada</option>
+                            <option value="enviada">Enviada</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="fallida">Fallida</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary" id="btnCancelar" style="display: none;">Cancelar</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    <button type="submit" class="btn btn-primary" id="btnGuardar">Guardar Notificación</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Lista de Notificaciones -->
+        <div class="table-container">
+            <h2 style="color: #2E7D32; margin-bottom: 20px;">Notificaciones Registradas</h2>
+            <table id="tablaNotificaciones">
+                <thead>
+                    <tr>
+                        <th>ID Notificación</th>
+                        <th>Vencimiento</th>
+                        <th>Fecha Envío</th>
+                        <th>Medio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se llenarán con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Sistema de Gestión Tributaria - Versión 1.0 | Módulo de Notificaciones</p>
+    </footer>
+
+    <script>
+        // Array para almacenar notificaciones
+        let notificaciones = [];
+        let editandoIndex = -1;
+        
+        // Datos de vencimientos
+        const vencimientosData = {
+            'VENC001': 'Declaración IVA Enero 2024',
+            'VENC002': 'Retención en la Fuente Febrero',
+            'VENC003': 'Impuesto de Industria y Comercio',
+            'VENC004': 'Declaración Renta 2023',
+            'VENC005': 'ICA Trimestre 1'
+        };
+        
+        // Elementos del DOM
+        const form = document.getElementById('notificacionForm');
+        const tablaBody = document.querySelector('#tablaNotificaciones tbody');
+        const formTitle = document.getElementById('formTitle');
+        const btnGuardar = document.getElementById('btnGuardar');
+        const btnCancelar = document.getElementById('btnCancelar');
+        
+        // Función para obtener clase CSS según medio
+        function obtenerClaseMedio(medio) {
+            const clases = {
+                'email': 'medio-email',
+                'sms': 'medio-sms',
+                'push': 'medio-push',
+                'sistema': 'medio-sistema'
+            };
+            return clases[medio] || 'medio-email';
+        }
+        
+        // Función para obtener clase CSS según estado
+        function obtenerClaseEstado(estado) {
+            const clases = {
+                'enviada': 'estado-enviada',
+                'pendiente': 'estado-pendiente',
+                'fallida': 'estado-fallida',
+                'programada': 'estado-programada'
+            };
+            return clases[estado] || 'estado-programada';
+        }
+        
+        // Función para formatear texto (primera letra mayúscula)
+        function formatearTexto(texto) {
+            return texto.charAt(0).toUpperCase() + texto.slice(1);
+        }
+        
+        // Función para formatear fecha
+        function formatearFecha(fechaString) {
+            const fecha = new Date(fechaString);
+            return fecha.toLocaleString('es-ES', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // Función para guardar notificación
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const notificacion = {
+                notificacion_id: document.getElementById('notificacion_id').value,
+                vencimiento_id: document.getElementById('vencimiento_id').value,
+                vencimiento_nombre: vencimientosData[document.getElementById('vencimiento_id').value],
+                fecha_envio: document.getElementById('fecha_envio').value,
+                medio: document.getElementById('medio').value,
+                estado: document.getElementById('estado').value
+            };
+            
+            // Validar ID único
+            if (editandoIndex === -1) {
+                const existe = notificaciones.some(notif => notif.notificacion_id === notificacion.notificacion_id);
+                if (existe) {
+                    alert('⚠️ El ID Notificación ya existe!');
+                    return;
+                }
+            }
+            
+            if (editandoIndex === -1) {
+                // Nuevo registro
+                notificaciones.push(notificacion);
+                alert('✅ Notificación registrada exitosamente!');
+            } else {
+                // Edición
+                notificaciones[editandoIndex] = notificacion;
+                alert('✅ Notificación actualizada exitosamente!');
+                cancelarEdicion();
+            }
+            
+            // Actualizar tabla y estadísticas
+            actualizarTabla();
+            actualizarEstadisticas();
+            
+            // Limpiar formulario
+            form.reset();
+            // Establecer fecha y hora actual por defecto
+            document.getElementById('fecha_envio').value = new Date().toISOString().slice(0, 16);
+        });
+        
+        // Función para actualizar la tabla
+        function actualizarTabla() {
+            tablaBody.innerHTML = '';
+            
+            if (notificaciones.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="6" style="text-align: center; color: #666;">No hay notificaciones registradas</td>`;
+                tablaBody.appendChild(row);
+                return;
+            }
+            
+            // Ordenar por fecha de envío (más recientes primero)
+            notificaciones.sort((a, b) => new Date(b.fecha_envio) - new Date(a.fecha_envio));
+            
+            notificaciones.forEach((notificacion, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td><strong>${notificacion.notificacion_id}</strong></td>
+                    <td>${notificacion.vencimiento_nombre}</td>
+                    <td class="fecha-envio">${formatearFecha(notificacion.fecha_envio)}</td>
+                    <td>
+                        <span class="medio-badge ${obtenerClaseMedio(notificacion.medio)}">
+                            ${formatearTexto(notificacion.medio)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="estado-badge ${obtenerClaseEstado(notificacion.estado)}">
+                            ${formatearTexto(notificacion.estado)}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        ${notificacion.estado === 'pendiente' ? 
+                            `<button class="btn-sm btn-send" onclick="enviarNotificacion(${index})">Enviar</button>` : 
+                            ''
+                        }
+                        <button class="btn-sm btn-edit" onclick="editarNotificacion(${index})">Editar</button>
+                        <button class="btn-sm btn-delete" onclick="eliminarNotificacion(${index})">Eliminar</button>
+                    </td>
+                `;
+                
+                tablaBody.appendChild(row);
+            });
+        }
+        
+        // Función para enviar notificación individual
+        function enviarNotificacion(index) {
+            const notificacion = notificaciones[index];
+            notificacion.estado = 'enviada';
+            notificacion.fecha_envio = new Date().toISOString().slice(0, 16);
+            
+            actualizarTabla();
+            actualizarEstadisticas();
+            alert(`✅ Notificación ${notificacion.notificacion_id} enviada exitosamente!`);
+        }
+        
+        // Función para editar notificación
+        function editarNotificacion(index) {
+            const notificacion = notificaciones[index];
+            
+            // Llenar formulario con datos de la notificación
+            document.getElementById('notificacion_id').value = notificacion.notificacion_id;
+            document.getElementById('vencimiento_id').value = notificacion.vencimiento_id;
+            document.getElementById('fecha_envio').value = notificacion.fecha_envio;
+            document.getElementById('medio').value = notificacion.medio;
+            document.getElementById('estado').value = notificacion.estado;
+            
+            // Cambiar a modo edición
+            editandoIndex = index;
+            formTitle.textContent = 'Editar Notificación';
+            btnGuardar.textContent = 'Actualizar Notificación';
+            btnCancelar.style.display = 'inline-block';
+            
+            // Deshabilitar ID para edición
+            document.getElementById('notificacion_id').disabled = true;
+        }
+        
+        // Función para cancelar edición
+        function cancelarEdicion() {
+            editandoIndex = -1;
+            formTitle.textContent = 'Registrar Nueva Notificación';
+            btnGuardar.textContent = 'Guardar Notificación';
+            btnCancelar.style.display = 'none';
+            document.getElementById('notificacion_id').disabled = false;
+            form.reset();
+            document.getElementById('fecha_envio').value = new Date().toISOString().slice(0, 16);
+        }
+        
+        // Evento para botón cancelar
+        btnCancelar.addEventListener('click', cancelarEdicion);
+        
+        // Función para eliminar notificación
+        function eliminarNotificacion(index) {
+            const notificacion = notificaciones[index];
+            
+            if (confirm(`¿Está seguro de eliminar la notificación ${notificacion.notificacion_id}?`)) {
+                notificaciones.splice(index, 1);
+                actualizarTabla();
+                actualizarEstadisticas();
+                alert('✅ Notificación eliminada exitosamente!');
+            }
+        }
+        
+        // Función para actualizar estadísticas
+        function actualizarEstadisticas() {
+            const totalNotificaciones = notificaciones.length;
+            const hoy = new Date().toISOString().split('T')[0];
+            const notificacionesHoy = notificaciones.filter(notif => 
+                notif.fecha_envio.startsWith(hoy) && notif.estado === 'enviada'
+            ).length;
+            const pendientesEnvio = notificaciones.filter(notif => 
+                notif.estado === 'pendiente' || notif.estado === 'programada'
+            ).length;
+            
+            document.getElementById('totalNotificaciones').textContent = totalNotificaciones;
+            document.getElementById('notificacionesHoy').textContent = notificacionesHoy;
+            document.getElementById('pendientesEnvio').textContent = pendientesEnvio;
+        }
+        
+        // Funciones de acciones rápidas
+        function enviarNotificacionesPendientes() {
+            const pendientes = notificaciones.filter(notif => notif.estado === 'pendiente');
+            if (pendientes.length === 0) {
+                alert('ℹ️ No hay notificaciones pendientes para enviar.');
+                return;
+            }
+            
+            pendientes.forEach(notif => {
+                notif.estado = 'enviada';
+                notif.fecha_envio = new Date().toISOString().slice(0, 16);
+            });
+            
+            actualizarTabla();
+            actualizarEstadisticas();
+            alert(`✅ ${pendientes.length} notificaciones enviadas exitosamente!`);
+        }
+        
+        function programarRecordatorios() {
+            alert('⏰ Función de programación de recordatorios activada.\nSe programarán notificaciones automáticas para los próximos vencimientos.');
+            // Aquí iría la lógica para programar recordatorios automáticos
+        }
+        
+        function revisarFallidas() {
+            const fallidas = notificaciones.filter(notif => notif.estado === 'fallida');
+            if (fallidas.length === 0) {
+                alert('ℹ️ No hay notificaciones fallidas.');
+                return;
+            }
+            
+            alert(`🔍 Se encontraron ${fallidas.length} notificaciones fallidas.\nRevise la configuración de envío.`);
+        }
+        
+        // Inicializar tabla y estadísticas
+        actualizarTabla();
+        actualizarEstadisticas();
+        
+        // Establecer fecha y hora actual por defecto
+        document.getElementById('fecha_envio').value = new Date().toISOString().slice(0, 16);
+        
+        // Cargar algunos datos de ejemplo
+        window.addEventListener('load', function() {
+            // Datos de ejemplo
+            notificaciones = [
+                {
+                    notificacion_id: 'NOT001',
+                    vencimiento_id: 'VENC001',
+                    vencimiento_nombre: 'Declaración IVA Enero 2024',
+                    fecha_envio: '2024-01-25T10:00:00',
+                    medio: 'email',
+                    estado: 'enviada'
+                },
+                {
+                    notificacion_id: 'NOT002',
+                    vencimiento_id: 'VENC002',
+                    vencimiento_nombre: 'Retención en la Fuente Febrero',
+                    fecha_envio: '2024-02-15T09:30:00',
+                    medio: 'sms',
+                    estado: 'pendiente'
+                },
+                {
+                    notificacion_id: 'NOT003',
+                    vencimiento_id: 'VENC003',
+                    vencimiento_nombre: 'Impuesto de Industria y Comercio',
+                    fecha_envio: '2024-03-10T14:00:00',
+                    medio: 'push',
+                    estado: 'programada'
+                },
+                {
+                    notificacion_id: 'NOT004',
+                    vencimiento_id: 'VENC004',
+                    vencimiento_nombre: 'Declaración Renta 2023',
+                    fecha_envio: '2024-04-01T08:00:00',
+                    medio: 'sistema',
+                    estado: 'fallida'
+                }
+            ];
+            actualizarTabla();
+            actualizarEstadisticas();
+        });
+    </script>
+</body>
+</html>
